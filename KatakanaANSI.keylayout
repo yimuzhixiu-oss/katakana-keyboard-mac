@@ -1,0 +1,449 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
+<!--
+	Katakana (ANSI) — macOS 自定义片假名键盘布局
+	用途：US ANSI 物理键盘上的片假名字形校对（配合 Keyboard Viewer 显示键帽）
+
+	层结构：
+	  index 0  默认层        —— 标准片假名
+	  index 1  Shift / Caps  —— 小假名（ァィゥェォッャュョ）、ヲ 及标点
+	  index 2  Cmd/Ctrl/Opt  —— 标准美式 ASCII（保证快捷键与 Terminal 控制键）
+	  index 3  Cmd/Ctrl/Opt + Shift —— 标准美式 ASCII 的 Shift 变体
+
+	浊音处理：采用组合字符后置方案
+	  [ (33) 输出 U+3099 组合浊音符，= (24) 输出 U+309A 组合半浊音符
+	  输入顺序：先按 カ，再按 ゛，即得 ガ 的组合形式。
+
+	安装路径：~/Library/Keyboard Layouts/KatakanaANSI.keylayout
+	安装后需注销并重新登录（或重启）方可加载。
+-->
+<keyboard group="126" id="-16385" name="Katakana (ANSI)" maxout="1">
+	<layouts>
+		<layout first="0" last="255" mapSet="ANSI" modifiers="commonModifiers"/>
+	</layouts>
+
+	<modifierMap id="commonModifiers" defaultIndex="0">
+
+		<!-- 层 3：ASCII 的 Shift 变体（Cmd / Ctrl / Option 搭配 Shift） -->
+		<keyMapSelect mapIndex="3">
+			<modifier keys="anyShift caps? anyOption? command"/>
+			<modifier keys="anyShift caps? anyOption? control"/>
+			<modifier keys="anyShift caps? anyOption"/>
+		</keyMapSelect>
+
+		<!-- 层 2：ASCII 基础层（Cmd / Ctrl / Option） -->
+		<keyMapSelect mapIndex="2">
+			<modifier keys="anyShift? caps? anyOption? command"/>
+			<modifier keys="anyShift? caps? anyOption? control"/>
+			<modifier keys="caps? anyOption"/>
+		</keyMapSelect>
+
+		<!-- 层 1：片假名 Shift 层 -->
+		<keyMapSelect mapIndex="1">
+			<modifier keys="anyShift"/>
+			<modifier keys="caps"/>
+		</keyMapSelect>
+
+		<!-- 层 0：片假名基础层 -->
+		<keyMapSelect mapIndex="0">
+			<modifier keys=""/>
+		</keyMapSelect>
+
+	</modifierMap>
+
+	<keyMapSet id="ANSI">
+
+		<!-- ==================== index 0：片假名基础层 ==================== -->
+		<keyMap index="0">
+
+			<!-- 数字行 -->
+			<key code="50" output="ヘ"/>
+			<key code="18" output="ヌ"/>
+			<key code="19" output="フ"/>
+			<key code="20" output="ア"/>
+			<key code="21" output="ウ"/>
+			<key code="23" output="エ"/>
+			<key code="22" output="オ"/>
+			<key code="26" output="ヤ"/>
+			<key code="28" output="ユ"/>
+			<key code="25" output="ヨ"/>
+			<key code="29" output="ワ"/>
+			<key code="27" output="ホ"/>
+			<key code="24" output="&#x309A;"/>
+
+			<!-- 上排字母行 -->
+			<key code="12" output="タ"/>
+			<key code="13" output="テ"/>
+			<key code="14" output="イ"/>
+			<key code="15" output="ス"/>
+			<key code="17" output="カ"/>
+			<key code="16" output="ン"/>
+			<key code="32" output="ナ"/>
+			<key code="34" output="ニ"/>
+			<key code="31" output="ラ"/>
+			<key code="35" output="セ"/>
+			<key code="33" output="&#x3099;"/>
+			<key code="30" output="ム"/>
+			<key code="42" output="ー"/>
+
+			<!-- 中排字母行 -->
+			<key code="0" output="チ"/>
+			<key code="1" output="ト"/>
+			<key code="2" output="シ"/>
+			<key code="3" output="ハ"/>
+			<key code="5" output="キ"/>
+			<key code="4" output="ク"/>
+			<key code="38" output="マ"/>
+			<key code="40" output="ノ"/>
+			<key code="37" output="リ"/>
+			<key code="41" output="レ"/>
+			<key code="39" output="ケ"/>
+
+			<!-- 下排字母行 -->
+			<key code="6" output="ツ"/>
+			<key code="7" output="サ"/>
+			<key code="8" output="ソ"/>
+			<key code="9" output="ヒ"/>
+			<key code="11" output="コ"/>
+			<key code="45" output="ミ"/>
+			<key code="46" output="モ"/>
+			<key code="43" output="ネ"/>
+			<key code="47" output="ル"/>
+			<key code="44" output="メ"/>
+			<key code="49" output=" "/>
+
+			<!-- 控制键 -->
+			<key code="36" output="&#x000D;"/>
+			<key code="48" output="&#x0009;"/>
+			<key code="51" output="&#x0008;"/>
+			<key code="53" output="&#x001B;"/>
+			<key code="117" output="&#x007F;"/>
+			<key code="76" output="&#x0003;"/>
+			<key code="71" output="&#x001B;"/>
+
+			<!-- 方向键与导航键 -->
+			<key code="123" output="&#x001C;"/>
+			<key code="124" output="&#x001D;"/>
+			<key code="125" output="&#x001F;"/>
+			<key code="126" output="&#x001E;"/>
+			<key code="115" output="&#x0001;"/>
+			<key code="116" output="&#x000B;"/>
+			<key code="119" output="&#x0004;"/>
+			<key code="121" output="&#x000C;"/>
+
+			<!-- 数字小键盘 -->
+			<key code="65" output="."/>
+			<key code="67" output="*"/>
+			<key code="69" output="+"/>
+			<key code="75" output="/"/>
+			<key code="78" output="-"/>
+			<key code="81" output="="/>
+			<key code="82" output="0"/>
+			<key code="83" output="1"/>
+			<key code="84" output="2"/>
+			<key code="85" output="3"/>
+			<key code="86" output="4"/>
+			<key code="87" output="5"/>
+			<key code="88" output="6"/>
+			<key code="89" output="7"/>
+			<key code="91" output="8"/>
+			<key code="92" output="9"/>
+
+		</keyMap>
+
+		<!-- ==================== index 1：片假名 Shift 层 ==================== -->
+		<keyMap index="1">
+
+			<!-- 数字行 -->
+			<key code="50" output="~"/>
+			<key code="18" output="1"/>
+			<key code="19" output="2"/>
+			<key code="20" output="ァ"/>
+			<key code="21" output="ゥ"/>
+			<key code="23" output="ェ"/>
+			<key code="22" output="ォ"/>
+			<key code="26" output="ャ"/>
+			<key code="28" output="ュ"/>
+			<key code="25" output="ョ"/>
+			<key code="29" output="ヲ"/>
+			<key code="27" output="-"/>
+			<key code="24" output="「"/>
+
+			<!-- 上排字母行 -->
+			<key code="12" output="タ"/>
+			<key code="13" output="テ"/>
+			<key code="14" output="ィ"/>
+			<key code="15" output="ス"/>
+			<key code="17" output="カ"/>
+			<key code="16" output="ン"/>
+			<key code="32" output="ナ"/>
+			<key code="34" output="ニ"/>
+			<key code="31" output="ラ"/>
+			<key code="35" output="セ"/>
+			<key code="33" output="」"/>
+			<key code="30" output="ー"/>
+			<key code="42" output="ム"/>
+
+			<!-- 中排字母行 -->
+			<key code="0" output="チ"/>
+			<key code="1" output="ト"/>
+			<key code="2" output="シ"/>
+			<key code="3" output="ハ"/>
+			<key code="5" output="キ"/>
+			<key code="4" output="ク"/>
+			<key code="38" output="マ"/>
+			<key code="40" output="ノ"/>
+			<key code="37" output="リ"/>
+			<key code="41" output="レ"/>
+			<key code="39" output="ロ"/>
+
+			<!-- 下排字母行 -->
+			<key code="6" output="ッ"/>
+			<key code="7" output="サ"/>
+			<key code="8" output="ソ"/>
+			<key code="9" output="ヒ"/>
+			<key code="11" output="コ"/>
+			<key code="45" output="ミ"/>
+			<key code="46" output="モ"/>
+			<key code="43" output="、"/>
+			<key code="47" output="。"/>
+			<key code="44" output="・"/>
+			<key code="49" output=" "/>
+
+			<!-- 控制键 -->
+			<key code="36" output="&#x000D;"/>
+			<key code="48" output="&#x0009;"/>
+			<key code="51" output="&#x0008;"/>
+			<key code="53" output="&#x001B;"/>
+			<key code="117" output="&#x007F;"/>
+			<key code="76" output="&#x0003;"/>
+			<key code="71" output="&#x001B;"/>
+
+			<!-- 方向键与导航键 -->
+			<key code="123" output="&#x001C;"/>
+			<key code="124" output="&#x001D;"/>
+			<key code="125" output="&#x001F;"/>
+			<key code="126" output="&#x001E;"/>
+			<key code="115" output="&#x0001;"/>
+			<key code="116" output="&#x000B;"/>
+			<key code="119" output="&#x0004;"/>
+			<key code="121" output="&#x000C;"/>
+
+			<!-- 数字小键盘 -->
+			<key code="65" output="."/>
+			<key code="67" output="*"/>
+			<key code="69" output="+"/>
+			<key code="75" output="/"/>
+			<key code="78" output="-"/>
+			<key code="81" output="="/>
+			<key code="82" output="0"/>
+			<key code="83" output="1"/>
+			<key code="84" output="2"/>
+			<key code="85" output="3"/>
+			<key code="86" output="4"/>
+			<key code="87" output="5"/>
+			<key code="88" output="6"/>
+			<key code="89" output="7"/>
+			<key code="91" output="8"/>
+			<key code="92" output="9"/>
+
+		</keyMap>
+
+		<!-- ==================== index 2：ASCII 基础层（Cmd/Ctrl/Option） ==================== -->
+		<keyMap index="2">
+
+			<!-- 数字行 -->
+			<key code="50" output="`"/>
+			<key code="18" output="1"/>
+			<key code="19" output="2"/>
+			<key code="20" output="3"/>
+			<key code="21" output="4"/>
+			<key code="23" output="5"/>
+			<key code="22" output="6"/>
+			<key code="26" output="7"/>
+			<key code="28" output="8"/>
+			<key code="25" output="9"/>
+			<key code="29" output="0"/>
+			<key code="27" output="-"/>
+			<key code="24" output="="/>
+
+			<!-- 上排字母行 -->
+			<key code="12" output="q"/>
+			<key code="13" output="w"/>
+			<key code="14" output="e"/>
+			<key code="15" output="r"/>
+			<key code="17" output="t"/>
+			<key code="16" output="y"/>
+			<key code="32" output="u"/>
+			<key code="34" output="i"/>
+			<key code="31" output="o"/>
+			<key code="35" output="p"/>
+			<key code="33" output="["/>
+			<key code="30" output="]"/>
+			<key code="42" output="\"/>
+
+			<!-- 中排字母行 -->
+			<key code="0" output="a"/>
+			<key code="1" output="s"/>
+			<key code="2" output="d"/>
+			<key code="3" output="f"/>
+			<key code="5" output="g"/>
+			<key code="4" output="h"/>
+			<key code="38" output="j"/>
+			<key code="40" output="k"/>
+			<key code="37" output="l"/>
+			<key code="41" output=";"/>
+			<key code="39" output="'"/>
+
+			<!-- 下排字母行 -->
+			<key code="6" output="z"/>
+			<key code="7" output="x"/>
+			<key code="8" output="c"/>
+			<key code="9" output="v"/>
+			<key code="11" output="b"/>
+			<key code="45" output="n"/>
+			<key code="46" output="m"/>
+			<key code="43" output=","/>
+			<key code="47" output="."/>
+			<key code="44" output="/"/>
+			<key code="49" output=" "/>
+
+			<!-- 控制键 -->
+			<key code="36" output="&#x000D;"/>
+			<key code="48" output="&#x0009;"/>
+			<key code="51" output="&#x0008;"/>
+			<key code="53" output="&#x001B;"/>
+			<key code="117" output="&#x007F;"/>
+			<key code="76" output="&#x0003;"/>
+			<key code="71" output="&#x001B;"/>
+
+			<!-- 方向键与导航键 -->
+			<key code="123" output="&#x001C;"/>
+			<key code="124" output="&#x001D;"/>
+			<key code="125" output="&#x001F;"/>
+			<key code="126" output="&#x001E;"/>
+			<key code="115" output="&#x0001;"/>
+			<key code="116" output="&#x000B;"/>
+			<key code="119" output="&#x0004;"/>
+			<key code="121" output="&#x000C;"/>
+
+			<!-- 数字小键盘 -->
+			<key code="65" output="."/>
+			<key code="67" output="*"/>
+			<key code="69" output="+"/>
+			<key code="75" output="/"/>
+			<key code="78" output="-"/>
+			<key code="81" output="="/>
+			<key code="82" output="0"/>
+			<key code="83" output="1"/>
+			<key code="84" output="2"/>
+			<key code="85" output="3"/>
+			<key code="86" output="4"/>
+			<key code="87" output="5"/>
+			<key code="88" output="6"/>
+			<key code="89" output="7"/>
+			<key code="91" output="8"/>
+			<key code="92" output="9"/>
+
+		</keyMap>
+
+		<!-- ==================== index 3：ASCII Shift 层（Cmd/Ctrl/Option + Shift） ==================== -->
+		<keyMap index="3">
+
+			<!-- 数字行 -->
+			<key code="50" output="~"/>
+			<key code="18" output="!"/>
+			<key code="19" output="@"/>
+			<key code="20" output="#"/>
+			<key code="21" output="$"/>
+			<key code="23" output="%"/>
+			<key code="22" output="^"/>
+			<key code="26" output="&amp;"/>
+			<key code="28" output="*"/>
+			<key code="25" output="("/>
+			<key code="29" output=")"/>
+			<key code="27" output="_"/>
+			<key code="24" output="+"/>
+
+			<!-- 上排字母行 -->
+			<key code="12" output="Q"/>
+			<key code="13" output="W"/>
+			<key code="14" output="E"/>
+			<key code="15" output="R"/>
+			<key code="17" output="T"/>
+			<key code="16" output="Y"/>
+			<key code="32" output="U"/>
+			<key code="34" output="I"/>
+			<key code="31" output="O"/>
+			<key code="35" output="P"/>
+			<key code="33" output="{"/>
+			<key code="30" output="}"/>
+			<key code="42" output="|"/>
+
+			<!-- 中排字母行 -->
+			<key code="0" output="A"/>
+			<key code="1" output="S"/>
+			<key code="2" output="D"/>
+			<key code="3" output="F"/>
+			<key code="5" output="G"/>
+			<key code="4" output="H"/>
+			<key code="38" output="J"/>
+			<key code="40" output="K"/>
+			<key code="37" output="L"/>
+			<key code="41" output=":"/>
+			<key code="39" output="&quot;"/>
+
+			<!-- 下排字母行 -->
+			<key code="6" output="Z"/>
+			<key code="7" output="X"/>
+			<key code="8" output="C"/>
+			<key code="9" output="V"/>
+			<key code="11" output="B"/>
+			<key code="45" output="N"/>
+			<key code="46" output="M"/>
+			<key code="43" output="&lt;"/>
+			<key code="47" output="&gt;"/>
+			<key code="44" output="?"/>
+			<key code="49" output=" "/>
+
+			<!-- 控制键 -->
+			<key code="36" output="&#x000D;"/>
+			<key code="48" output="&#x0009;"/>
+			<key code="51" output="&#x0008;"/>
+			<key code="53" output="&#x001B;"/>
+			<key code="117" output="&#x007F;"/>
+			<key code="76" output="&#x0003;"/>
+			<key code="71" output="&#x001B;"/>
+
+			<!-- 方向键与导航键 -->
+			<key code="123" output="&#x001C;"/>
+			<key code="124" output="&#x001D;"/>
+			<key code="125" output="&#x001F;"/>
+			<key code="126" output="&#x001E;"/>
+			<key code="115" output="&#x0001;"/>
+			<key code="116" output="&#x000B;"/>
+			<key code="119" output="&#x0004;"/>
+			<key code="121" output="&#x000C;"/>
+
+			<!-- 数字小键盘 -->
+			<key code="65" output="."/>
+			<key code="67" output="*"/>
+			<key code="69" output="+"/>
+			<key code="75" output="/"/>
+			<key code="78" output="-"/>
+			<key code="81" output="="/>
+			<key code="82" output="0"/>
+			<key code="83" output="1"/>
+			<key code="84" output="2"/>
+			<key code="85" output="3"/>
+			<key code="86" output="4"/>
+			<key code="87" output="5"/>
+			<key code="88" output="6"/>
+			<key code="89" output="7"/>
+			<key code="91" output="8"/>
+			<key code="92" output="9"/>
+
+		</keyMap>
+
+	</keyMapSet>
+</keyboard>
