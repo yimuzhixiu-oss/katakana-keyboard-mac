@@ -109,3 +109,7 @@ cp KatakanaANSI.keylayout ~/Library/Keyboard\ Layouts/
 - **符号位让渡**：Shift 层的数字位用于小假名，`!@#$%^&*()` 需经 `Option+Shift+数字` 输入
 - **无预组合单字**：采用组合序列而非 Dead Key 状态机，输出为 `カ` + U+3099 而非单个 `ガ`（U+30AC）。视觉与 NFC 归一一致，但按字符计数的场景（如字数统计）会有差异
 - **未覆盖旧假名**：`ヰ`、`ヱ`、`ヿ` 等历史材料常见字未映射，如有需要可扩展第 5 层
+
+## 许可证
+
+MIT © 2026 yimuzhixiu-oss
