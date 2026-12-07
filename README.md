@@ -1,4 +1,4 @@
-# Katakana (ANSI)
+# 片假名虚拟键盘
 
 macOS 自定义键盘布局：在 US ANSI 物理键盘上直接输入片假名。
 
@@ -23,7 +23,7 @@ cp KatakanaANSI.keylayout ~/Library/Keyboard\ Layouts/
 
 1. 打开 **系统设置 → 键盘 → 文本输入 → 编辑**
 2. 点 `+`，在左侧列表底部选择 **其他（Others）**
-3. 添加 **Katakana (ANSI)**
+3. 添加 **片假名虚拟键盘**
 
 切换至该输入法后，在菜单栏输入法菜单中开启「显示虚拟键盘」。
 

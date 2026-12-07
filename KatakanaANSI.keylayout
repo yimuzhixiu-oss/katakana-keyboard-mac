@@ -1,7 +1,7 @@
 <?xml version="1.1" encoding="UTF-8"?>
 <!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
 <!--
-	Katakana (ANSI) — macOS 自定义片假名键盘布局
+	片假名虚拟键盘 — macOS 自定义片假名键盘布局
 	用途：US ANSI 物理键盘上的片假名字形校对（配合 Keyboard Viewer 显示键帽）
 
 	层结构：
@@ -17,7 +17,7 @@
 	安装路径：~/Library/Keyboard Layouts/KatakanaANSI.keylayout
 	安装后需注销并重新登录（或重启）方可加载。
 -->
-<keyboard group="126" id="-16385" name="Katakana (ANSI)" maxout="1">
+<keyboard group="126" id="-16385" name="片假名虚拟键盘" maxout="1">
 	<layouts>
 		<layout first="0" last="255" mapSet="ANSI" modifiers="commonModifiers"/>
 	</layouts>
