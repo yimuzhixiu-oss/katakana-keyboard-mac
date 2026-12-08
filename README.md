@@ -1,4 +1,4 @@
-# 片假名虚拟键盘
+# 片假名虚拟键盘（Katakana Keyboard）
 
 macOS 自定义键盘布局：在 US ANSI 物理键盘上直接输入片假名。
 
@@ -23,7 +23,9 @@ cp KatakanaANSI.keylayout ~/Library/Keyboard\ Layouts/
 
 1. 打开 **系统设置 → 键盘 → 文本输入 → 编辑**
 2. 点 `+`，在左侧列表底部选择 **其他（Others）**
-3. 添加 **片假名虚拟键盘**
+3. 添加 **Katakana Keyboard**
+
+> 显示名必须是 ASCII。macOS 的输入源 ID 由 `name` 属性派生（`org.unknown.keylayout.<name>`），非 ASCII 名称会生成非 ASCII 的 ID，触发 `TextInputUIMacHelper` 在切换输入法时崩溃——崩溃堆栈为 `-[TUINSCursorUIController _selectCurrentInputSource]` → `CFRelease` → `EXC_BREAKPOINT`。改名后需注销重新登录以清除旧条目缓存。
 
 切换至该输入法后，在菜单栏输入法菜单中开启「显示虚拟键盘」。
 
