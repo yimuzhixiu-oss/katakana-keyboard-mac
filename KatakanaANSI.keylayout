@@ -17,7 +17,7 @@
 	安装路径：~/Library/Keyboard Layouts/KatakanaANSI.keylayout
 	安装后需注销并重新登录（或重启）方可加载。
 -->
-<keyboard group="126" id="-16385" name="片假名虚拟键盘" maxout="1">
+<keyboard group="126" id="-16385" name="Katakana Keyboard" maxout="1">
 	<layouts>
 		<layout first="0" last="255" mapSet="ANSI" modifiers="commonModifiers"/>
 	</layouts>
